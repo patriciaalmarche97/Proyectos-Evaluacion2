@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif,courier, monospace;
+            background-color: #F4F6F9;
+            margin: 0;
+            padding: 20px;
+            h1 {
+                text-align: center;
+                color: #1F2937;
+                margin-bottom: 20px;
+                font-size: 3em;
+                font-weight: bold;
+                font-family: 'Courier New', Courier, monospace;
+                font-style: italic;
+                text-decoration: underline;
+                padding: 10px;
+
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            tr:nth-child(even) {
+                background-color: #FFFFFF;
+            }
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #050505;
+        }
+
+        th {
+            background-color: #164E63;
+            margin-bottom: 10px;
+            color: #FFFFFF;
+        }
+
+        a {
+            color: #DC2626;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Biblioteca</h1>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Categoría</th>
+                <th>Año</th>
+                <th>Disponibilidad</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <?php
+
+                // Abro la base de datos
+                $db = new SQLite3('biblioteca.db');
+
+                // Recupero todos los libros
+                $peticion = "SELECT * FROM Libros";
+
+                // Ejecuto la consulta
+                $resultado = $db->query($peticion);
+
+                // Recorro los libros
+                while ($fila = $resultado->fetchArray(SQLITE3_ASSOC)) {
+
+                    echo "<tr>";
+                    echo "<td>" . $fila['id'] . "</td>";
+                    echo "<td>" . htmlspecialchars($fila['titulo']) . "</td>";
+                    echo "<td>" . htmlspecialchars($fila['autor']) . "</td>";
+                    echo "<td>" . htmlspecialchars($fila['categoria']) . "</td>";
+                    echo "<td>" . $fila['anio'] . "</td>";
+                    echo "<td>" . ($fila['disponible'] ? 'Sí' : 'No') . "</td>";
+                    echo "<td><a href='eliminar.php?id=" . $fila['id'] . "'>Eliminar</a></td>";
+                    echo "</tr>";
+
+                }
+
+                // Cierro la conexión
+                $db->close();
+
+            ?>
+
+        </tbody>
+
+    </table>
+
+</body>
