@@ -1,0 +1,139 @@
+<!DOCTYPE html>  //LA CONTRASEÑA DE PRUEBA QUE ESTA EN LA BASE DE DATOS ES usuario:admin contraseña:admin
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca</title>
+<style>
+    html, body {
+        width: 100%;
+        min-height: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #F4F6F9;
+        color: #1F2937;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+        color: #164E63;
+        margin-bottom: 30px;
+        font-size: 3em;
+        font-weight: bold;
+        font-family: 'Courier New', Courier, monospace;
+        font-style: italic;
+        text-decoration: underline;
+        padding: 10px;
+    }
+
+        h2 {
+        text-align: center;
+        color: #164E63;
+        margin-bottom: 10px;
+        font-size: 1.5em;
+        font-weight: bold;
+        font-family: 'Courier New', Courier, monospace;
+        padding: 5px;
+    }
+
+    form {
+        width: 300px;
+        max-width: 100%;
+        margin: 20px auto 30px auto;
+        padding: 25px;
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        justify-content: center;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        box-sizing: border-box;
+    }
+
+    label {
+        margin-bottom: 5px;
+        font-weight: bold;
+        padding: 5px;
+        color: #334155;
+    }
+
+    input, select {
+        padding: 10px;
+        border: 1px solid #CBD5E1;
+        border-radius: 5px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: #2563EB;
+        box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+    }
+
+    input[type="submit"] {
+        background-color: #164E63;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        padding: 12px;
+        border-radius: 5px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0E7490;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        background-color: #FFFFFF;
+    }
+
+    th {
+        background-color: #164E63;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    tr:nth-child(even) {
+        background-color: #F1F5F9;
+    }
+
+    tr:hover {
+        background-color: #E0F2FE;
+    }
+
+</style>
+</head>
+<body>
+    <h1>Biblioteca</h1>
+
+    <h2>Iniciar sesión</h2>
+
+    <form action="validame.php" method="POST">
+        <label>Usuario:</label>
+        <input type="text" name="usuario" required>
+
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena" required>
+
+        <input type="submit" value="Iniciar sesión">
+    </form>
+</body>
+</html> 
